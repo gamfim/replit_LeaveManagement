@@ -25,8 +25,8 @@ interface ManagerDashboardProps {
 export default function ManagerDashboard({ currentUser }: ManagerDashboardProps) {
   const { toast } = useToast();
   const queryClient = useQueryClient();
-  const [statusFilter, setStatusFilter] = useState("");
-  const [typeFilter, setTypeFilter] = useState("");
+  const [statusFilter, setStatusFilter] = useState<string>("all");
+  const [typeFilter, setTypeFilter] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [rejectionReason, setRejectionReason] = useState("");
 
@@ -95,8 +95,8 @@ export default function ManagerDashboard({ currentUser }: ManagerDashboardProps)
 
   // Filter requests based on search and filter criteria
   const filteredRequests = leaveRequests.filter((request) => {
-    const matchesStatus = !statusFilter || request.status === statusFilter;
-    const matchesType = !typeFilter || request.leaveType === typeFilter;
+    const matchesStatus = statusFilter === "all" || request.status === statusFilter;
+    const matchesType = typeFilter === "all" || request.leaveType === typeFilter;
     const matchesSearch = !searchQuery || 
       request.employeeName.toLowerCase().includes(searchQuery.toLowerCase()) ||
       request.department.toLowerCase().includes(searchQuery.toLowerCase());
@@ -275,7 +275,7 @@ export default function ManagerDashboard({ currentUser }: ManagerDashboardProps)
                   <SelectValue placeholder="All Status" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="">All Status</SelectItem>
+                  <SelectItem value="all">All Status</SelectItem>
                   <SelectItem value="pending">Pending</SelectItem>
                   <SelectItem value="approved">Approved</SelectItem>
                   <SelectItem value="rejected">Rejected</SelectItem>
@@ -287,7 +287,7 @@ export default function ManagerDashboard({ currentUser }: ManagerDashboardProps)
                   <SelectValue placeholder="All Types" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="">All Types</SelectItem>
+                  <SelectItem value="all">All Types</SelectItem>
                   <SelectItem value="vacation">Vacation</SelectItem>
                   <SelectItem value="sick">Sick Leave</SelectItem>
                   <SelectItem value="unpaid">Unpaid Leave</SelectItem>
